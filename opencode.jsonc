@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Extra project files every OpenCode session should know about (AGENTS.md loads automatically).
+  "instructions": [
+    "CONTRIBUTING.md",
+    "SYSTEM-DESIGN.md"
+  ]
+}

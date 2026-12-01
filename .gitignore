@@ -1,0 +1,17 @@
+# Local database (created automatically by the app; contains user accounts)
+*.db
+*.db-journal
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
