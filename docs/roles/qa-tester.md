@@ -4,8 +4,8 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
+| Member name | `SEPRADO` |
+| GitHub username | `kenzu2B-bot` |
 
 ## Your role
 
@@ -26,7 +26,7 @@ You prove the app works. You keep the automated tests up to date, run the manual
 
 ## Tasks (do in order)
 
-- [ ] **Q1 — First manual test run** (branch `test/manual-run-1`)
+- [x] **Q1 — First manual test run** (branch `test/manual-run-1`)
   - On the latest `develop`, run every manual case M1–M11 in `TESTING.md` and fill in Actual Result and Pass / Fail.
   - For each Fail, create a board card titled `Bug: <short description>` with steps to reproduce, assigned to the file's owner.
   - Done when: all 11 manual rows are filled in.
