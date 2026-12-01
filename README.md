@@ -44,11 +44,11 @@ See [FEATURES.md](FEATURES.md) for details and assigned developers.
 
 | Role | Member | Role file | OpenCode command |
 | --- | --- | --- | --- |
-| Project Lead / Git Manager | `<name>` | [project-lead.md](docs/roles/project-lead.md) | `/lead` |
-| UI Developer | `<name>` | [ui-developer.md](docs/roles/ui-developer.md) | `/ui` |
-| Data Layer Developer | `<name>` | [data-layer-developer.md](docs/roles/data-layer-developer.md) | `/data` |
-| Database Designer | `<name>` | [database-designer.md](docs/roles/database-designer.md) | `/db` |
-| QA / Tester | `<name>` | [qa-tester.md](docs/roles/qa-tester.md) | `/qa` |
+| Project Lead / Git Manager | `MAN-AO` | [project-lead.md](docs/roles/project-lead.md) | `/lead` |
+| UI Developer | `ONG` | [ui-developer.md](docs/roles/ui-developer.md) | `/ui` |
+| Data Layer Developer | `SAGRADO` | [data-layer-developer.md](docs/roles/data-layer-developer.md) | `/data` |
+| Database Designer | `SAGRADO` | [database-designer.md](docs/roles/database-designer.md) | `/db` |
+| QA / Tester | `SEPRADO` | [qa-tester.md](docs/roles/qa-tester.md) | `/qa` |
 
 Fewer than five members? Combine Database Designer with QA, and Project Lead with Data Layer Developer.
 
