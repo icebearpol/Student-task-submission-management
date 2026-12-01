@@ -4,8 +4,8 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
+| Member name | SAGRADO |
+| GitHub username | SAGRADO |
 
 ## Your role
 
@@ -27,7 +27,7 @@ You own `database.py`: login, tasks, submissions, feedback and status. Your job 
 
 ## Tasks (do in order)
 
-- [ ] **D1 — Close database connections** (branch `fix/close-db-connections`)
+- [x] **D1 — Close database connections** (branch `fix/close-db-connections`)
   - Problem: `with get_connection() as conn:` commits but never closes the connection, so tests print `ResourceWarning: unclosed database`, and on Windows the `.db` file can stay locked.
   - Fix: change `get_connection()` into a context manager that opens the connection, commits on success, rolls back on error, and **always closes** it (use `contextlib.contextmanager` and `try/except/finally`). All existing `with get_connection() as conn:` lines then keep working unchanged.
   - Done when: the tests pass with **no** `ResourceWarning` lines in the output, and the app still logs in, creates tasks and submits work.
