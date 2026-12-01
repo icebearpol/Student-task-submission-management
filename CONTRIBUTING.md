@@ -4,11 +4,11 @@
 
 | Role | Member | Files owned | Tasks |
 | --- | --- | --- | --- |
-| Project Lead / Git Manager | TODO | README.md, CONTRIBUTING.md, AGENTS.md, .github/ | L1–L4 in [project-lead.md](docs/roles/project-lead.md) |
-| UI Developer | TODO | `main.py` | U1–U4 in [ui-developer.md](docs/roles/ui-developer.md) |
-| Data Layer Developer | TODO | `database.py` | D1–D4 in [data-layer-developer.md](docs/roles/data-layer-developer.md) |
-| Database Designer | TODO | SYSTEM-DESIGN.md, `seed_demo.py` | B1–B3 in [database-designer.md](docs/roles/database-designer.md) |
-| QA / Tester | TODO | `tests/`, TESTING.md | Q1–Q4 in [qa-tester.md](docs/roles/qa-tester.md) |
+| Project Lead / Git Manager | MAN-AO | README.md, CONTRIBUTING.md, AGENTS.md, .github/ | L1–L4 in [project-lead.md](docs/roles/project-lead.md) |
+| UI Developer | ONG | `main.py` | U1–U4 in [ui-developer.md](docs/roles/ui-developer.md) |
+| Data Layer Developer | SAGRADO | `database.py` | D1–D4 in [data-layer-developer.md](docs/roles/data-layer-developer.md) |
+| Database Designer | SAGRADO | SYSTEM-DESIGN.md, `seed_demo.py` | B1–B3 in [database-designer.md](docs/roles/database-designer.md) |
+| QA / Tester | SEPRADO | `tests/`, TESTING.md | Q1–Q4 in [qa-tester.md](docs/roles/qa-tester.md) |
 
 Each member edits only their own files. Need a change in someone else's file? Ask them, or open a card for them.
 
