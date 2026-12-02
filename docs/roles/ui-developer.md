@@ -39,7 +39,7 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
   - Done when: each filter shows the right tasks and switching back to All shows everything.
   - Commit: `feat: add status filter to student task list`
 
-- [ ] **U3 — Dialog and keyboard polish** (branch `style/dialog-polish`)
+- [x] **U3 - Dialog and keyboard polish** (branch `style/dialog-polish`)
   - Centre `TaskDialog` over the main window when it opens.
   - Press `Escape` to close the dialog; press `Enter` on the register screen to submit.
   - Done when: the dialog opens centred, Escape closes it, Enter registers.
