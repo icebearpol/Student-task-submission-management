@@ -104,5 +104,22 @@ class TestSubmissionsAndFeedback(DatabaseTestCase):
         self.assertEqual([r["status"] for r in rows], ["Not Submitted"])
 
 
+class TestNotFoundMessages(DatabaseTestCase):
+    def test_update_missing_task(self):
+        ok, msg = db.update_task(9999, "Title", "Desc", "2999-12-31")
+        self.assertFalse(ok)
+        self.assertEqual(msg, "Task not found.")
+
+    def test_delete_missing_task(self):
+        ok, msg = db.delete_task(9999)
+        self.assertFalse(ok)
+        self.assertEqual(msg, "Task not found.")
+
+    def test_submit_missing_task(self):
+        ok, msg = db.submit_work(9999, self.student["id"], "My work")
+        self.assertFalse(ok)
+        self.assertEqual(msg, "Task not found.")
+
+
 if __name__ == "__main__":
     unittest.main()
