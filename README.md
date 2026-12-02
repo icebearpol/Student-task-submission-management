@@ -40,6 +40,18 @@ See [FEATURES.md](FEATURES.md) for details and assigned developers.
 
 **Merge order:** D1 → D2 → D3 first (other work depends on them), then U1 → U4. B and Q tasks run alongside; Q2 and Q3 come after the work they test. L4 (release) is last.
 
+### Next: v1.1 feature roles
+
+Three more developers can join here **after v1.0 is tagged**, so the release stays small. Each one owns a single new module and its tests; the UI Developer adds the matching buttons and panels in `main.py` (cards U5–U7).
+
+| Area | v1.1 work | Owner | Role file |
+| --- | --- | --- | --- |
+| Progress | Submission and on-time rates per task and per student (`progress.py`) | Progress Statistics Developer | [progress-developer.md](docs/roles/progress-developer.md) |
+| Reporting | CSV export of a task report and a student report (`reports.py`) | Reporting Developer | [reports-developer.md](docs/roles/reports-developer.md) |
+| Deadlines | "Due soon" and overdue summary (`reminders.py`) | Deadline Assistant Developer | [reminders-developer.md](docs/roles/reminders-developer.md) |
+
+**v1.1 merge order:** P1, R1 and N1 in parallel, then P2/R2/N2, then P3/R3/N3, then U5–U7, then Q5 and the docs, then tag `v1.1`.
+
 ## Team
 
 | Role | Member | Role file | OpenCode command |
@@ -49,8 +61,11 @@ See [FEATURES.md](FEATURES.md) for details and assigned developers.
 | Data Layer Developer | `SAGRADO` | [data-layer-developer.md](docs/roles/data-layer-developer.md) | `/data` |
 | Database Designer | `SAGRADO` | [database-designer.md](docs/roles/database-designer.md) | `/db` |
 | QA / Tester | `SEPRADO` | [qa-tester.md](docs/roles/qa-tester.md) | `/qa` |
+| Progress Statistics Developer | `<name>` | [progress-developer.md](docs/roles/progress-developer.md) | `/progress` |
+| Reporting Developer | `<name>` | [reports-developer.md](docs/roles/reports-developer.md) | `/reports` |
+| Deadline Assistant Developer | `<name>` | [reminders-developer.md](docs/roles/reminders-developer.md) | `/remind` |
 
-Fewer than five members? Combine Database Designer with QA, and Project Lead with Data Layer Developer.
+Fewer than five members? Combine Database Designer with QA, and Project Lead with Data Layer Developer. More than five? The three v1.1 feature roles each own one new module and its tests.
 
 ## Working with OpenCode
 
@@ -83,10 +98,16 @@ No third-party packages are needed: everything is in the Python standard library
 student-task-system/
 ├── main.py              # Tkinter interface: login, register, teacher and student screens
 ├── database.py          # Data layer: tables, login, tasks, submissions, feedback
+├── progress.py          # v1.1: submission and on-time rates (no SQL, no Tkinter)
+├── reports.py           # v1.1: CSV export of task and student reports
+├── reminders.py         # v1.1: due-soon and overdue summary
 ├── tests/
-│   └── test_database.py # Automated tests for database.py
+│   ├── test_database.py # Automated tests for database.py
+│   ├── test_progress.py # v1.1: tests for progress.py
+│   ├── test_reports.py  # v1.1: tests for reports.py
+│   └── test_reminders.py # v1.1: tests for reminders.py
 ├── docs/roles/          # Master prompt for each team role
-├── .opencode/commands/  # OpenCode slash commands (/lead, /ui, /data, /db, /qa)
+├── .opencode/commands/  # OpenCode slash commands (/lead, /ui, /data, /db, /qa, /progress, /reports, /remind)
 ├── .github/             # Pull request template
 ├── AGENTS.md            # Rules for AI coding sessions
 ├── opencode.jsonc       # OpenCode project config
