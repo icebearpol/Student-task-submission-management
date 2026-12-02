@@ -36,7 +36,7 @@ You own the **design** of the data: the tables, demo data for testing and the de
   - Done when: both diagrams render on the branch's page on GitHub and match `database.py`.
   - Commit: `docs: add ER and workflow diagrams`
 
-- [ ] **B3 — Keep the design in sync** (branch `docs/system-design-sync`, near the end)
+- [x] **B3 - Keep the design in sync** (branch `docs/system-design-sync`, near the end)
   - After D1–D3 are merged, re-read `database.py` and update `SYSTEM-DESIGN.md` for anything that changed (new helper functions, rules like role checks and "not found" messages).
   - Done when: every table, column and rule in `SYSTEM-DESIGN.md` matches the code on `develop`.
   - Commit: `docs: sync system design with data layer`
