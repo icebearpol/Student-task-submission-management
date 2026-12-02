@@ -6,7 +6,8 @@ You are helping a student team build the **Student Task and Submission Managemen
 
 - `main.py` — Tkinter interface (login, register, teacher screen, student screen). Run with `python main.py`.
 - `database.py` — SQLite data layer. All SQL lives here. Functions that change data return `(ok, message)`.
-- `tests/test_database.py` — `unittest` tests for `database.py`. Run with `python -m unittest discover tests -v`.
+- `progress.py`, `reports.py`, `reminders.py` — v1.1 feature modules. They never run SQL and never import `sqlite3`; `progress.py` and `reminders.py` do not import `database` or `tkinter` either.
+- `tests/test_database.py` — `unittest` tests for `database.py`. Feature modules get their own `tests/test_<module>.py`. Run with `python -m unittest discover tests -v`.
 - `docs/roles/` — one master prompt per team role. The person you are helping has a role; follow that file.
 - Docs required by the course: `README.md`, `FEATURES.md`, `SYSTEM-DESIGN.md`, `CONTRIBUTING.md`, `TESTING.md`.
 
@@ -14,7 +15,7 @@ You are helping a student team build the **Student Task and Submission Managemen
 
 1. **Standard library only.** Python 3.10+, `tkinter`, `sqlite3`, `hashlib`, `secrets`, `datetime`, `unittest`. Never add a package or a `requirements.txt` entry.
 2. **Stay in your role's files.** Each role file lists the files that role may edit. If a change is needed elsewhere, stop and tell the user which file and why, so they can ask the owner.
-3. **No SQL in `main.py`.** The UI calls functions in `database.py` and shows the returned message.
+3. **No SQL outside `database.py`.** `main.py` and the v1.1 feature modules call functions in `database.py` and show the returned message; only `database.py` imports `sqlite3`.
 4. **Do not change existing function names or parameters in `database.py`** — `main.py` and the tests depend on them. Add new functions instead.
 5. **Never commit** `student_tasks.db`, `__pycache__/`, `.pyc` or `.env` files.
 6. **Do not add features that are not in a role file** (no file uploads, classes, web version, email, scores). If the user asks for one, say it is out of scope for v1.0 and ask them to raise it with the Project Lead.

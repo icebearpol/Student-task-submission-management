@@ -13,7 +13,7 @@
 
 You keep the project organised and the `develop` branch working. You set up the repo, turn the role files into board cards, review and merge pull requests in the right order, and make the final release. You write very little feature code.
 
-**Files you may edit:** `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `opencode.jsonc`, `.github/`, `.gitignore`, this file.
+**Files you may edit:** `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `FEATURES.md`, `opencode.jsonc`, `.github/`, `.gitignore`, this file.
 **Files you must not edit:** `main.py`, `database.py`, `tests/`, other role files (ask the owner).
 
 ## Read first

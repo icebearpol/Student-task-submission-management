@@ -4,8 +4,8 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
+| Member name | `SEPRADO` |
+| GitHub username | `kenzu2B-bot` |
 
 ## Your role
 
@@ -26,13 +26,13 @@ You prove the app works. You keep the automated tests up to date, run the manual
 
 ## Tasks (do in order)
 
-- [ ] **Q1 — First manual test run** (branch `test/manual-run-1`)
+- [x] **Q1 — First manual test run** (branch `test/manual-run-1`)
   - On the latest `develop`, run every manual case M1–M11 in `TESTING.md` and fill in Actual Result and Pass / Fail.
   - For each Fail, create a board card titled `Bug: <short description>` with steps to reproduce, assigned to the file's owner.
   - Done when: all 11 manual rows are filled in.
   - Commit: `test: record first manual test run`
 
-- [ ] **Q2 — Tests for the data layer changes** (branch `test/data-layer-checks`, after D2 and D3 are merged)
+- [x] **Q2 — Tests for the data layer changes** (branch `test/data-layer-checks`, after D2 and D3 are merged)
   - Add tests to `tests/test_database.py`:
     - updating, deleting and submitting to task id `9999` returns `False` (D2)
     - a student cannot create a task; a teacher cannot submit work (D3)
@@ -40,7 +40,7 @@ You prove the app works. You keep the automated tests up to date, run the manual
   - Done when: all tests pass on `develop` and the new rows show Pass.
   - Commit: `test: add tests for not-found messages and role checks`
 
-- [ ] **Q3 — Manual cases for the UI changes** (branch `test/ui-features`, after U1–U3 are merged)
+- [x] **Q3 — Manual cases for the UI changes** (branch `test/ui-features`, after U1–U3 are merged)
   - Add and run manual rows for: default due date (U1), student status filter (U2), centred dialog, Escape and Enter keys (U3).
   - Done when: each new row has a result.
   - Commit: `test: add manual cases for UI improvements`

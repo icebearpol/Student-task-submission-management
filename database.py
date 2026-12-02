@@ -5,6 +5,7 @@ Every function that changes data returns (ok, message) so the interface
 can show a clear message to the user.
 """
 
+import contextlib
 import hashlib
 import os
 import secrets
@@ -18,11 +19,20 @@ DATE_FORMAT = "%Y-%m-%d"
 
 
 # ---------------------------------------------------------------- database
+@contextlib.contextmanager
 def get_connection():
+    """Open the database, commit on success, roll back on error, always close it."""
     conn = sqlite3.connect(DB_FILE)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    return conn
+    try:
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def init_db():
@@ -107,6 +117,14 @@ def login(username, password):
             "username": row["username"], "role": row["role"]}
 
 
+def _user_role(conn, user_id):
+    """Return the user's role, or None if the user does not exist."""
+    row = conn.execute(
+        "SELECT role FROM users WHERE id = ?", (user_id,)
+    ).fetchone()
+    return row["role"] if row else None
+
+
 # --------------------------------------------------------------------- tasks
 def _validate_task(title, due_date):
     if not title.strip():
@@ -123,6 +141,8 @@ def create_task(title, description, due_date, teacher_id):
     if error:
         return False, error
     with get_connection() as conn:
+        if _user_role(conn, teacher_id) != "Teacher":
+            return False, "Only teachers can create tasks."
         conn.execute(
             "INSERT INTO tasks (title, description, due_date, created_by, created_at) "
             "VALUES (?, ?, ?, ?, ?)",
@@ -136,16 +156,22 @@ def update_task(task_id, title, description, due_date):
     if error:
         return False, error
     with get_connection() as conn:
-        conn.execute(
+        cur = conn.execute(
             "UPDATE tasks SET title = ?, description = ?, due_date = ? WHERE id = ?",
             (title.strip(), description.strip(), due_date.strip(), task_id),
         )
+        changed = cur.rowcount
+    if changed == 0:
+        return False, "Task not found."
     return True, "Task updated."
 
 
 def delete_task(task_id):
     with get_connection() as conn:
-        conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        cur = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        deleted = cur.rowcount
+    if deleted == 0:
+        return False, "Task not found."
     return True, "Task deleted."
 
 
@@ -198,6 +224,13 @@ def submit_work(task_id, student_id, content):
     if not content:
         return False, "Your submission is empty. Please type your work first."
     with get_connection() as conn:
+        if _user_role(conn, student_id) != "Student":
+            return False, "Only students can submit work."
+        task = conn.execute(
+            "SELECT id FROM tasks WHERE id = ?", (task_id,)
+        ).fetchone()
+        if task is None:
+            return False, "Task not found."
         existing = conn.execute(
             "SELECT id, feedback FROM submissions WHERE task_id = ? AND student_id = ?",
             (task_id, student_id),
