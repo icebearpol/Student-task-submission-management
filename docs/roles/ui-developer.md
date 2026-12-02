@@ -57,6 +57,11 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
   - Done when: the bar and the line match the status cards for the same task, and the window still looks right at 1000 × 700.
   - Commit: `feat: show task progress for teachers`
 
+- [x] **U6 — Export a task report** (branch `feature/export-csv`)
+  - Add an "Export CSV" button to the teacher's Tasks card. Ask for a file name with `tkinter.filedialog`, then call `reports.export_task_report()` and show the returned message.
+  - Done when: exporting writes one row per student, cancelling does nothing, and the button row still fits at 1000 × 700.
+  - Commit: `feat: add csv export button for teachers`
+
 ## After each task
 
 Tick the box above, commit, push, and give the PR title and description. Tell QA (in the PR description) what to test manually.

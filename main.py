@@ -8,10 +8,11 @@ in database.py.
 
 from datetime import date, timedelta
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
 
 import database as db
 import progress
+import reports
 
 # ------------------------------------------------------------------- design
 BG = "#f1f5f9"        # page background
@@ -394,11 +395,14 @@ class TeacherScreen(ttk.Frame):
         btns = ttk.Frame(lbody, style="Card.TFrame")
         btns.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(btns, text="+ New task", style="Primary.TButton",
-                   command=self.new_task).pack(side="left", padx=(0, 8))
+                   command=self.new_task).grid(row=0, column=0, sticky="w", padx=(0, 8))
         ttk.Button(btns, text="Edit", style="Secondary.TButton",
-                   command=self.edit_task).pack(side="left", padx=(0, 8))
+                   command=self.edit_task).grid(row=0, column=1, sticky="w", padx=(0, 8))
         ttk.Button(btns, text="Delete", style="Danger.TButton",
-                   command=self.delete_task).pack(side="left")
+                   command=self.delete_task).grid(row=0, column=2, sticky="w")
+        ttk.Button(btns, text="Export CSV", style="Secondary.TButton",
+                   command=self.export_csv).grid(row=1, column=0, columnspan=3,
+                                                 sticky="w", pady=(8, 0))
         self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel",
                                    wraplength=300, justify="left")
         self.task_hint.pack(side="bottom", pady=(8, 0))
@@ -559,6 +563,24 @@ class TeacherScreen(ttk.Frame):
             if not ok:
                 messagebox.showerror("Delete task", msg)
             self.refresh_tasks()
+
+    def export_csv(self):
+        """Ask for a file name and write the selected task's report."""
+        task_id = self.selected_task_id()
+        if task_id is None:
+            messagebox.showwarning("Export CSV", "Please select a task first.")
+            return
+        path = filedialog.asksaveasfilename(
+            parent=self, title="Export task report", defaultextension=".csv",
+            filetypes=[("CSV file", "*.csv")],
+            initialfile=f"task-{task_id}-report.csv")
+        if not path:
+            return
+        ok, msg = reports.export_task_report(task_id, path)
+        if ok:
+            messagebox.showinfo("Export CSV", msg)
+        else:
+            messagebox.showerror("Export CSV", msg)
 
     def save_feedback(self):
         sel = self.sub_tree.selection()
