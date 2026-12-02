@@ -9,7 +9,7 @@
 | Data Layer Developer | SAGRADO | `database.py` | D1–D4 in [data-layer-developer.md](docs/roles/data-layer-developer.md) |
 | Database Designer | SAGRADO | SYSTEM-DESIGN.md, `seed_demo.py` | B1–B3 in [database-designer.md](docs/roles/database-designer.md) |
 | QA / Tester | SEPRADO | `tests/`, TESTING.md | Q1–Q4 in [qa-tester.md](docs/roles/qa-tester.md) |
-| Progress Statistics Developer | `<name>` | `progress.py`, `tests/test_progress.py` | P1–P3 in [progress-developer.md](docs/roles/progress-developer.md) |
+| Progress Statistics Developer | CABATUAN | `progress.py`, `tests/test_progress.py` | P1–P3 in [progress-developer.md](docs/roles/progress-developer.md) |
 | Reporting Developer | `<name>` | `reports.py`, `tests/test_reports.py` | R1–R3 in [reports-developer.md](docs/roles/reports-developer.md) |
 | Deadline Assistant Developer | `<name>` | `reminders.py`, `tests/test_reminders.py` | N1–N3 in [reminders-developer.md](docs/roles/reminders-developer.md) |
 

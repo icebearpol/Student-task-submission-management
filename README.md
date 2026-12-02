@@ -61,7 +61,7 @@ Three more developers can join here **after v1.0 is tagged**, so the release sta
 | Data Layer Developer | `SAGRADO` | [data-layer-developer.md](docs/roles/data-layer-developer.md) | `/data` |
 | Database Designer | `SAGRADO` | [database-designer.md](docs/roles/database-designer.md) | `/db` |
 | QA / Tester | `SEPRADO` | [qa-tester.md](docs/roles/qa-tester.md) | `/qa` |
-| Progress Statistics Developer | `<name>` | [progress-developer.md](docs/roles/progress-developer.md) | `/progress` |
+| Progress Statistics Developer | `CABATUAN` | [progress-developer.md](docs/roles/progress-developer.md) | `/progress` |
 | Reporting Developer | `<name>` | [reports-developer.md](docs/roles/reports-developer.md) | `/reports` |
 | Deadline Assistant Developer | `<name>` | [reminders-developer.md](docs/roles/reminders-developer.md) | `/remind` |
 

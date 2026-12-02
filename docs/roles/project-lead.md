@@ -4,10 +4,10 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
-| Repo URL | `<https://github.com/...>` |
-| Release deadline | `<YYYY-MM-DD>` |
+| Member name | MAN-AO |
+| GitHub username | icebearpol |
+| Repo URL | https://github.com/lcm-conrad/Student-task-submission-management.git |
+| Release deadline | 2026-12-02 |
 
 ## Your role
 
