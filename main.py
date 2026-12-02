@@ -408,8 +408,8 @@ class TeacherScreen(ttk.Frame):
         self.task_hint.pack(side="bottom", pady=(8, 0))
         self.progress_row = ttk.Frame(lbody, style="Card.TFrame")
         self.progress_row.pack(side="bottom", fill="x", pady=(10, 0))
-        self.progress_label = ttk.Label(self.progress_row,
-                                        text="Select a task to see its progress.",
+        self.progress_shown = True
+        self.progress_label = ttk.Label(self.progress_row, text="",
                                         style="CardMuted.TLabel",
                                         wraplength=300, justify="left")
         self.progress_label.pack(anchor="w", pady=(0, 4))
@@ -504,9 +504,15 @@ class TeacherScreen(ttk.Frame):
     def show_progress(self, rows, due_date):
         """Update the progress line and bar under the task list."""
         if due_date is None:
-            self.progress_label.config(text="Select a task to see its progress.")
+            self.progress_label.config(text="")
             self.progress_bar.config(value=0)
+            if self.progress_shown:
+                self.progress_row.pack_forget()
+                self.progress_shown = False
             return
+        if not self.progress_shown:
+            self.progress_row.pack(side="bottom", fill="x", pady=(10, 0))
+            self.progress_shown = True
         info = progress.task_progress(rows, due_date)
         if info["total"] == 0:
             self.progress_label.config(text="No students to count yet.")

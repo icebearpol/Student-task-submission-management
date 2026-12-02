@@ -53,7 +53,7 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
 
 - [x] **U5 — Progress panel** (branch `feature/progress-panel`)
   - In the teacher's "Tasks" card, under the list, show the selected task's progress with `progress.task_progress()`: a `ttk.Progressbar` plus a line like "6 of 10 students submitted (60%)".
-  - The bar stays empty with a short hint when no task is selected. No new database function.
+  - Hide the bar when no task is selected. No new database function.
   - Done when: the bar and the line match the status cards for the same task, and the window still looks right at 1000 × 700.
   - Commit: `feat: show task progress for teachers`
 
