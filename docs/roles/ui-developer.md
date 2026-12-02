@@ -62,6 +62,11 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
   - Done when: exporting writes one row per student, cancelling does nothing, and the button row still fits at 1000 × 700.
   - Commit: `feat: add csv export button for teachers`
 
+- [x] **U7 — Due-soon reminders for students** (branch `feature/due-soon-panel`)
+  - On `StudentScreen`, list the tasks that are still Not Submitted and due in the next 7 days, using `reminders.due_soon()` on the rows already returned by `db.get_student_tasks`. Each line shows the title and the days left, with a short hint when the list is empty.
+  - Done when: only Not Submitted tasks inside the window appear, sorted by days left, and the window still looks right at 1000 × 700.
+  - Commit: `feat: show due soon tasks to students`
+
 ## After each task
 
 Tick the box above, commit, push, and give the PR title and description. Tell QA (in the PR description) what to test manually.
