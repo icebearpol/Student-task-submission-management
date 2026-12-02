@@ -12,6 +12,7 @@ from tkinter import ttk, messagebox, filedialog
 
 import database as db
 import progress
+import reminders
 import reports
 
 # ------------------------------------------------------------------- design
@@ -638,6 +639,11 @@ class StudentScreen(ttk.Frame):
         self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel",
                                    wraplength=320, justify="left")
         self.task_hint.pack(side="bottom", pady=(8, 0))
+        self.soon_label = ttk.Label(lbody, text="", style="CardMuted.TLabel",
+                                    wraplength=320, justify="left")
+        self.soon_label.pack(side="bottom", anchor="w", pady=(0, 4))
+        ttk.Label(lbody, text="Due soon", style="CardField.TLabel").pack(
+            side="bottom", anchor="w", pady=(12, 4))
         self.task_tree = make_tree(lbody, [("title", "Title", 160),
                                            ("due", "Due date", 85),
                                            ("status", "Status", 100)], 12)
@@ -679,6 +685,27 @@ class StudentScreen(ttk.Frame):
         self.all_rows = db.get_student_tasks(self.app.user["id"])
         self.rows = {str(r["task_id"]): r for r in self.all_rows}
         self.fill_tasks(select_id)
+        self.show_due_soon()
+
+    def show_due_soon(self):
+        """List the tasks still to do that are due in the next 7 days."""
+        soon = reminders.due_soon(self.all_rows, date.today().isoformat())
+        if not soon:
+            self.soon_label.config(text="Nothing due in the next 7 days.")
+            return
+        lines = []
+        for row in soon[:3]:
+            left = row["days_left"]
+            if left == 0:
+                when = "due today"
+            elif left == 1:
+                when = "due in 1 day"
+            else:
+                when = f"due in {left} days"
+            lines.append(f"{row['title']} - {when}")
+        if len(soon) > 3:
+            lines.append(f"+{len(soon) - 3} more")
+        self.soon_label.config(text="\n".join(lines))
 
     def fill_tasks(self, select_id=None):
         """Redraw the list with only the tasks that match the status filter."""
