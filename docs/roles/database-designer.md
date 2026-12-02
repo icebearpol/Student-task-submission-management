@@ -20,7 +20,7 @@ You own the **design** of the data: the tables, demo data for testing and the de
 
 ## Tasks (do in order)
 
-- [ ] **B1 — Demo data script** (branch `feature/demo-seed`)
+- [x] **B1 — Demo data script** (branch `feature/demo-seed`)
   - Create `seed_demo.py` in the project root. It must use only `database.py` functions (`init_db`, `register_user`, `login`, `create_task`, `submit_work`, `save_feedback`) — no SQL.
   - It creates: 1 teacher, 3 students, 4 tasks (one due in the past, three in the future), and submissions so every status appears at least once: Not Submitted, Submitted, Late, Reviewed.
   - Running it twice must not crash (skip users whose username already exists).
