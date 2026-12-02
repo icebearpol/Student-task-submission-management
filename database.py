@@ -146,16 +146,22 @@ def update_task(task_id, title, description, due_date):
     if error:
         return False, error
     with get_connection() as conn:
-        conn.execute(
+        cur = conn.execute(
             "UPDATE tasks SET title = ?, description = ?, due_date = ? WHERE id = ?",
             (title.strip(), description.strip(), due_date.strip(), task_id),
         )
+        changed = cur.rowcount
+    if changed == 0:
+        return False, "Task not found."
     return True, "Task updated."
 
 
 def delete_task(task_id):
     with get_connection() as conn:
-        conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        cur = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        deleted = cur.rowcount
+    if deleted == 0:
+        return False, "Task not found."
     return True, "Task deleted."
 
 
@@ -208,6 +214,11 @@ def submit_work(task_id, student_id, content):
     if not content:
         return False, "Your submission is empty. Please type your work first."
     with get_connection() as conn:
+        task = conn.execute(
+            "SELECT id FROM tasks WHERE id = ?", (task_id,)
+        ).fetchone()
+        if task is None:
+            return False, "Task not found."
         existing = conn.execute(
             "SELECT id, feedback FROM submissions WHERE task_id = ? AND student_id = ?",
             (task_id, student_id),
