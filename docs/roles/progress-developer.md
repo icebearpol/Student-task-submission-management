@@ -4,8 +4,8 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
+| Member name | CABATUAN |
+| GitHub username | fraxdete |
 
 ## Your role
 
@@ -30,7 +30,7 @@ You are a **v1.1 feature developer**. You own `progress.py`, a small, pure modul
 
 ## Tasks (do in order)
 
-- [ ] **P1 — Per-task rates** (branch `feature/progress-stats`)
+- [x] **P1 — Per-task rates** (branch `feature/progress-stats`)
   - `task_progress(rows, due_date)` takes the list from `db.get_task_submissions(task_id)` and returns a dict with `total`, `submitted`, `not_submitted`, `reviewed`, `late`, `on_time`, `percent_submitted`, `percent_reviewed`.
   - The due date is a parameter because `get_task_submissions()` rows do not contain it; the caller already has it from `db.get_task(task_id)`.
   - `submitted` counts the Submitted, Late and Reviewed rows. `on_time` and `late` come from the timestamps, not from `status`.
