@@ -42,7 +42,7 @@ You keep the project organised and the `develop` branch working. You set up the 
   - If a PR has conflicts, ask its author to run `git pull origin develop` on their branch and fix them.
   - Done when: every card except L4 is in Done.
 
-- [ ] **L4 — Release v1.0** (branch `docs/release-v1`, then a PR from `develop` to `main`)
+- [x] **L4 — Release v1.0** (branch `docs/release-v1`, then a PR from `develop` to `main`)
   - Update `README.md`: final features, run steps, team table, and the "Project Direction" status.
   - Check that all five required docs are complete (see the checklist in `README.md`).
   - Open a PR `develop → main` titled `release: v1.0`, merge it, then tag:
