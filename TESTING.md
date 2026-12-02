@@ -29,14 +29,14 @@ Last run: 2026-12-01, Python 3.13 — 13 tests, 13 passed.
 
 | # | Feature | Test Scenario | Expected Result | Actual Result | Pass / Fail |
 | --- | --- | --- | --- | --- | --- |
-| M1 | Registration | Register with passwords that do not match | Error: "Passwords do not match" | | |
-| M2 | Login and Roles | Teacher logs in | Teacher dashboard opens | | |
-| M3 | Login and Roles | Student logs in | Student dashboard opens | | |
-| M4 | Login and Roles | Click Logout | Returns to login screen | | |
-| M5 | Task Management | Click Edit with no task selected | Warning: select a task first | | |
-| M6 | Task Management | Delete a task and confirm | Task disappears from both dashboards | | |
-| M7 | Task View | Student opens a task | Title, due date, status and description shown | | |
-| M8 | Submission | Student resubmits before review | Message "Submission updated" | | |
-| M9 | Submission Monitoring | Teacher selects a task | Stat cards show counts per status | | |
-| M10 | Feedback | Save feedback for a student who did not submit | Warning: student has not submitted yet | | |
-| M11 | Feedback | Student opens a reviewed task | Feedback shown; work box and Submit button locked | | |
+| M1 | Registration | Register with passwords that do not match | Error: "Passwords do not match" | Error: "Passwords do not match" | Pass |
+| M2 | Login and Roles | Teacher logs in | Teacher dashboard opens | Teacher dashboard opened | Pass |
+| M3 | Login and Roles | Student logs in | Student dashboard opens | Student dashboard opened | Pass |
+| M4 | Login and Roles | Click Logout | Returns to login screen | Returned to login screen | Pass |
+| M5 | Task Management | Click Edit with no task selected | Warning: select a task first | Warning: select a task first | Pass |
+| M6 | Task Management | Delete a task and confirm | Task disappears from both dashboards | Task disappeared from both dashboards | Pass |
+| M7 | Task View | Student opens a task | Title, due date, status and description shown | Title, due date, status and description shown | Pass |
+| M8 | Submission | Student resubmits before review | Message "Submission updated" | Message "Submission updated" | Pass |
+| M9 | Submission Monitoring | Teacher selects a task | Stat cards show counts per status | Stat cards showed counts per status | Pass |
+| M10 | Feedback | Save feedback for a student who did not submit | Warning: student has not submitted yet | Warning: student has not submitted yet | Pass |
+| M11 | Feedback | Student opens a reviewed task | Feedback shown; work box and Submit button locked | Feedback shown; work box and Submit button locked | Pass |
