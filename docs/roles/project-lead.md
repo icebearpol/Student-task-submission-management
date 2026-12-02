@@ -29,7 +29,7 @@ You keep the project organised and the `develop` branch working. You set up the 
   - Settings → General → Pull Requests: allow **Squash merging** only; turn on "Automatically delete head branches".
   - Done when: a test push to `develop` is rejected and every member has accepted the invite.
 
-- [ ] **L2 — Team and board** (branch `docs/team-assignments`)
+- [x] **L2 — Team and board** (branch `docs/team-assignments`)
   - Put real names in the Team table in `README.md` and `CONTRIBUTING.md`.
   - Create a GitHub Projects board with columns To Do, In Progress, Review, Done.
   - Create one card per task ID in all five role files (L1–L4, U1–U4, D1–D4, B1–B3, Q1–Q4), assigned to the owner.
