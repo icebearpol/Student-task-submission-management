@@ -27,6 +27,25 @@ The role is chosen at registration. After login, the app opens the matching dash
 5. The Teacher selects the task, picks a student and writes feedback.
 6. The Student sees the feedback; the submission is now locked.
 
+### Workflow diagram
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Register as Teacher or Student]
+    B --> C[Log in]
+    C --> D{Role?}
+    D -->|Teacher| E[Create a task<br/>title, description, due date]
+    E --> F[See each student's status]
+    F --> G[Write feedback on a submission]
+    D -->|Student| H[See the tasks<br/>with due date and own status]
+    H --> I[Submit work]
+    I --> J{Feedback written?}
+    J -->|No, may resubmit| I
+    J -->|Yes| K[Read feedback]
+    G --> K
+    K --> L([End of the task])
+```
+
 ### Submission status
 
 Status is not stored. `compute_status()` works it out each time:
@@ -86,3 +105,42 @@ Status is not stored. `compute_status()` works it out each time:
 | reviewed_at | TEXT | Date and time feedback was saved |
 
 One submission per student per task (`UNIQUE (task_id, student_id)`). Feedback is stored on the submission, so there is no separate feedback table.
+
+### Entity-relationship diagram
+
+```mermaid
+erDiagram
+    users ||--o{ tasks : created_by
+    users ||--o{ submissions : student_id
+    tasks ||--o{ submissions : task_id
+
+    users {
+        INTEGER id PK
+        TEXT full_name
+        TEXT username
+        TEXT password_hash
+        TEXT salt
+        TEXT role
+    }
+
+    tasks {
+        INTEGER id PK
+        TEXT title
+        TEXT description
+        TEXT due_date
+        INTEGER created_by FK
+        TEXT created_at
+    }
+
+    submissions {
+        INTEGER id PK
+        INTEGER task_id FK
+        INTEGER student_id FK
+        TEXT content
+        TEXT submitted_at
+        TEXT feedback
+        TEXT reviewed_at
+    }
+```
+
+A teacher (`users.role = 'Teacher'`) creates many tasks; a task belongs to one teacher. A student submits at most once per task, so `tasks` and `submissions` are one-to-many and `users` and `submissions` are one-to-many. Deleting a task deletes its submissions (`ON DELETE CASCADE`).
