@@ -5,7 +5,7 @@
 | Parameter | Value |
 | --- | --- |
 | Member name | SAGRADO |
-| GitHub username | SAGRADO |
+| GitHub username | lcm-conrad |
 
 ## Your role
 
