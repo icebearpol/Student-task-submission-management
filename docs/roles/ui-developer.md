@@ -5,7 +5,7 @@
 | Parameter | Value |
 | --- | --- |
 | Member name | ONG |
-| GitHub username | ItsMeKenji |
+| GitHub username | ItsMeKenji20 |
 
 ## Your role
 
