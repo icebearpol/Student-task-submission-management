@@ -5,6 +5,7 @@ Every function that changes data returns (ok, message) so the interface
 can show a clear message to the user.
 """
 
+import contextlib
 import hashlib
 import os
 import secrets
@@ -18,11 +19,20 @@ DATE_FORMAT = "%Y-%m-%d"
 
 
 # ---------------------------------------------------------------- database
+@contextlib.contextmanager
 def get_connection():
+    """Open the database, commit on success, roll back on error, always close it."""
     conn = sqlite3.connect(DB_FILE)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    return conn
+    try:
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def init_db():
