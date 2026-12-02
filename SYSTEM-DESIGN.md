@@ -9,6 +9,8 @@ The app has two layers in two files:
 | `main.py` | Interface | Tkinter screens. Calls `database.py` and shows its messages. No SQL here. |
 | `database.py` | Data | SQLite tables, validation, password hashing. Every change returns `(ok, message)`. |
 
+`get_connection()` is a context manager: it opens the connection, commits when the block succeeds, rolls back on error and always closes the connection. `init_db()` creates the tables below the first time the app runs.
+
 ## User Roles
 
 | Role | Can do |
@@ -57,6 +59,8 @@ Status is not stored. `compute_status()` works it out each time:
 | Late | Submitted after the due date |
 | Submitted | Submitted on or before the due date |
 
+The Late check compares the first 10 characters of `submitted_at` (the `YYYY-MM-DD` part) with `due_date`, so both values are plain date strings.
+
 ## Main Modules
 
 | Module | Description | Used by |
@@ -67,6 +71,29 @@ Status is not stored. `compute_status()` works it out each time:
 | Submission | Submit and resubmit work | Student |
 | Submission Monitoring | Status per student and status counts per task | Teacher |
 | Feedback | Write and read feedback | Teacher, Student |
+
+## Rules Enforced by the Data Layer
+
+The interface hides actions that do not apply to a role, and `database.py` checks again before it writes. Each check returns `(False, message)` and the interface shows that message:
+
+| Function | Refuses with | When |
+| --- | --- | --- |
+| `register_user` | Please fill in all fields. | Name, username or password is blank |
+| `register_user` | Please choose a role (Teacher or Student). | Role is not Teacher or Student |
+| `register_user` | Password must be at least 6 characters. | Password is too short |
+| `register_user` | That username is already taken. | The username exists |
+| `create_task` | Title is required. | Title is blank |
+| `create_task` | Due date must be a valid date in YYYY-MM-DD format. | Date does not parse |
+| `create_task` | Only teachers can create tasks. | `teacher_id` is not a Teacher |
+| `update_task`, `delete_task` | Task not found. | No task has that id |
+| `submit_work` | Only students can submit work. | `student_id` is not a Student |
+| `submit_work` | Task not found. | No task has that id |
+| `submit_work` | Your submission is empty. Please type your work first. | Work is blank |
+| `submit_work` | This submission was already reviewed and can no longer be changed. | Feedback already exists |
+| `save_feedback` | Please type some feedback first. | Feedback is blank |
+| `save_feedback` | Submission not found. | No submission has that id |
+
+The private helper `_user_role(conn, user_id)` returns a user's role, or `None` when the user does not exist. `create_task` and `submit_work` use it for the role checks above.
 
 ## Database Tables (SQLite)
 
@@ -79,7 +106,7 @@ Status is not stored. `compute_status()` works it out each time:
 | username | TEXT | Required, unique |
 | password_hash | TEXT | PBKDF2-SHA256 hash |
 | salt | TEXT | Random salt per user |
-| role | TEXT | 'Teacher' or 'Student' |
+| role | TEXT | 'Teacher' or 'Student' (CHECK constraint) |
 
 **tasks**
 
@@ -87,7 +114,7 @@ Status is not stored. `compute_status()` works it out each time:
 | --- | --- | --- |
 | id | INTEGER | Primary key |
 | title | TEXT | Required |
-| description | TEXT | Optional |
+| description | TEXT | Required column; stored as an empty string when left blank |
 | due_date | TEXT | YYYY-MM-DD |
 | created_by | INTEGER | → users.id (the teacher) |
 | created_at | TEXT | Date and time created |
