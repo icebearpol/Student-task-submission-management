@@ -62,8 +62,8 @@ Three more developers can join here **after v1.0 is tagged**, so the release sta
 | Database Designer | `SAGRADO` | [database-designer.md](docs/roles/database-designer.md) | `/db` |
 | QA / Tester | `SEPRADO` | [qa-tester.md](docs/roles/qa-tester.md) | `/qa` |
 | Progress Statistics Developer | `CABATUAN` | [progress-developer.md](docs/roles/progress-developer.md) | `/progress` |
-| Reporting Developer | `<name>` | [reports-developer.md](docs/roles/reports-developer.md) | `/reports` |
-| Deadline Assistant Developer | `<name>` | [reminders-developer.md](docs/roles/reminders-developer.md) | `/remind` |
+| Reporting Developer | `AMILUL` | [reports-developer.md](docs/roles/reports-developer.md) | `/reports` |
+| Deadline Assistant Developer | `AMILUL` | [reminders-developer.md](docs/roles/reminders-developer.md) | `/remind` |
 
 Fewer than five members? Combine Database Designer with QA, and Project Lead with Data Layer Developer. More than five? The three v1.1 feature roles each own one new module and its tests.
 

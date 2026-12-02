@@ -45,7 +45,7 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
   - Done when: the dialog opens centred, Escape closes it, Enter registers.
   - Commit: `style: centre task dialog and add keyboard shortcuts`
 
-- [ ] **U4 — Final UI check** (branch `style/ui-final-check`)
+- [x] **U4 — Final UI check** (branch `style/ui-final-check`)
   - Walk through every screen and fix small issues only: text that is cut off, unclear labels, missing empty-state hints, buttons that do nothing without a selection and give no message.
   - List what you fixed in the PR description.
   - Done when: a teammate who has never used the app can register, create a task, submit and give feedback without help.

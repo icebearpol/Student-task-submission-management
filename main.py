@@ -39,6 +39,10 @@ STATUS_TAGS = {"Not Submitted": "notsub", "Submitted": "sub",
                "Late": "late", "Reviewed": "rev"}
 # Choices in the student's status filter. "All" means no filtering.
 STATUS_FILTERS = ["All"] + list(STATUS_COLORS)
+# Hints for the teacher's empty right-hand panel.
+NO_TASK_HINT = ("Select a task on the left, then a student, to read their work "
+                "and give feedback.")
+NO_STUDENT_HINT = "Select a student above to read their work and write feedback."
 
 
 def apply_theme(root):
@@ -318,7 +322,8 @@ class TaskDialog(tk.Toplevel):
         ttk.Label(frm, text="Due date (YYYY-MM-DD)", style="CardField.TLabel").pack(anchor="w")
         self.due_entry = ttk.Entry(frm, width=20)
         self.due_entry.pack(anchor="w", pady=(4, 12))
-        ttk.Label(frm, text="Description", style="CardField.TLabel").pack(anchor="w")
+        ttk.Label(frm, text="Description (optional)",
+                  style="CardField.TLabel").pack(anchor="w")
         self.desc_text = make_text(frm, height=7)
         self.desc_text.pack(fill="x", pady=(4, 16))
 
@@ -363,7 +368,7 @@ class TeacherScreen(ttk.Frame):
         page = ttk.Frame(self, padding=(24, 18))
         page.pack(fill="both", expand=True)
         ttk.Label(page, text=f"Hello, {app.user['full_name']}", style="Title.TLabel").pack(anchor="w")
-        ttk.Label(page, text="Create learning activities, then select one to monitor submissions "
+        ttk.Label(page, text="Create tasks, then select one to see your students' work "
                              "and give feedback.", style="Muted.TLabel").pack(anchor="w", pady=(0, 14))
 
         self.stats = StatBar(page, [("tasks", "Total tasks", DARK),
@@ -380,7 +385,7 @@ class TeacherScreen(ttk.Frame):
         body.rowconfigure(0, weight=1)
 
         # left: tasks
-        left, lbody = make_card(body, "Learning Activities")
+        left, lbody = make_card(body, "Tasks")
         left.grid(row=0, column=0, sticky="nsew", padx=(0, 12))
         btns = ttk.Frame(lbody, style="Card.TFrame")
         btns.pack(side="bottom", fill="x", pady=(12, 0))
@@ -390,34 +395,40 @@ class TeacherScreen(ttk.Frame):
                    command=self.edit_task).pack(side="left", padx=(0, 8))
         ttk.Button(btns, text="Delete", style="Danger.TButton",
                    command=self.delete_task).pack(side="left")
+        self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel",
+                                   wraplength=300, justify="left")
+        self.task_hint.pack(side="bottom", pady=(8, 0))
         self.task_tree = make_tree(lbody, [("title", "Title", 190), ("due", "Due date", 100)], 12)
         self.task_tree.bind("<<TreeviewSelect>>", lambda e: self.load_submissions())
-        self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel")
-        self.task_hint.pack(pady=(8, 0))
 
         # right: submissions and feedback
         right, rbody = make_card(body)
         right.grid(row=0, column=1, sticky="nsew")
-        ttk.Button(rbody, text="Save feedback", style="Primary.TButton",
-                   command=self.save_feedback).pack(side="bottom", anchor="e", pady=(12, 0))
-        self.feedback_text = make_text(rbody, height=3)
+        self.feedback_text = make_text(rbody, height=2)
         self.feedback_text.pack(side="bottom", fill="x")
-        ttk.Label(rbody, text="Your feedback", style="CardField.TLabel").pack(
-            side="bottom", anchor="w", pady=(12, 4))
+        feedback_bar = ttk.Frame(rbody, style="Card.TFrame")
+        feedback_bar.pack(side="bottom", fill="x", pady=(8, 4))
+        ttk.Label(feedback_bar, text="Your feedback",
+                  style="CardField.TLabel").pack(side="left")
+        ttk.Button(feedback_bar, text="Save feedback", style="Primary.TButton",
+                   command=self.save_feedback).pack(side="right")
         self.right_title = ttk.Label(rbody, text="Select a task on the left",
-                                     style="CardTitle.TLabel")
+                                     style="CardTitle.TLabel", wraplength=480, justify="left")
         self.right_title.pack(anchor="w")
-        self.right_desc = ttk.Label(rbody, text="", style="CardMuted.TLabel", wraplength=560,
+        self.right_desc = ttk.Label(rbody, text="", style="CardMuted.TLabel", wraplength=480,
                                     justify="left")
-        self.right_desc.pack(anchor="w", pady=(2, 8))
+        self.right_desc.pack(anchor="w", pady=(2, 6))
+        ttk.Label(rbody, text="Students and status",
+                  style="CardField.TLabel").pack(anchor="w", pady=(0, 2))
         self.sub_tree = make_tree(rbody, [("student", "Student", 190),
                                           ("status", "Status", 120),
                                           ("when", "Submitted at", 150)], 3, expand=False)
         self.sub_tree.bind("<<TreeviewSelect>>", lambda e: self.show_submission())
-        ttk.Label(rbody, text="Student's work", style="CardField.TLabel").pack(anchor="w", pady=(12, 4))
+        ttk.Label(rbody, text="Student's work",
+                  style="CardField.TLabel").pack(anchor="w", pady=(6, 4))
         self.work_text = make_text(rbody, height=4)
         self.work_text.pack(fill="both", expand=True)
-        set_text(self.work_text, "")
+        set_text(self.work_text, NO_TASK_HINT)
 
         self.refresh_tasks()
 
@@ -442,7 +453,7 @@ class TeacherScreen(ttk.Frame):
     def load_submissions(self, select_student=None):
         self.sub_tree.delete(*self.sub_tree.get_children())
         self.sub_rows = {}
-        set_text(self.work_text, "")
+        set_text(self.work_text, NO_TASK_HINT)
         self.feedback_text.delete("1.0", "end")
         task_id = self.selected_task_id()
         counts = {"tasks": len(self.task_tree.get_children())}
@@ -458,6 +469,8 @@ class TeacherScreen(ttk.Frame):
         rows = db.get_task_submissions(task_id)
         if not rows:
             set_text(self.work_text, "No students have registered yet.")
+        else:
+            set_text(self.work_text, NO_STUDENT_HINT)
         for r in rows:
             iid = str(r["student_id"])
             self.sub_rows[iid] = r
@@ -471,6 +484,10 @@ class TeacherScreen(ttk.Frame):
     def show_submission(self):
         sel = self.sub_tree.selection()
         if not sel:
+            if self.selected_task_id() is None:
+                set_text(self.work_text, NO_TASK_HINT)
+            else:
+                set_text(self.work_text, NO_STUDENT_HINT)
             return
         row = self.sub_rows[sel[0]]
         set_text(self.work_text, row["content"] or "(This student has not submitted yet.)")
@@ -501,7 +518,9 @@ class TeacherScreen(ttk.Frame):
         if messagebox.askyesno("Delete task",
                                "Delete this task and all of its submissions?\n"
                                "This cannot be undone."):
-            db.delete_task(task_id)
+            ok, msg = db.delete_task(task_id)
+            if not ok:
+                messagebox.showerror("Delete task", msg)
             self.refresh_tasks()
 
     def save_feedback(self):
@@ -546,30 +565,35 @@ class StudentScreen(ttk.Frame):
 
         body = ttk.Frame(page)
         body.pack(fill="both", expand=True)
-        body.columnconfigure(0, weight=2, uniform="cols")
-        body.columnconfigure(1, weight=3, uniform="cols")
+        # The task list needs a little more room than the teacher's list so
+        # that the Status column is not cut off at the minimum window size.
+        body.columnconfigure(0, weight=5, uniform="cols")
+        body.columnconfigure(1, weight=7, uniform="cols")
         body.rowconfigure(0, weight=1)
 
         left, lbody = make_card(body, "My Tasks")
         left.grid(row=0, column=0, sticky="nsew", padx=(0, 12))
         filter_row = ttk.Frame(lbody, style="Card.TFrame")
         filter_row.pack(fill="x", pady=(0, 8))
-        ttk.Label(filter_row, text="Show", style="CardMuted.TLabel").pack(side="left")
+        ttk.Label(filter_row, text="Filter by status",
+                  style="CardMuted.TLabel").pack(side="left")
         self.status_filter = ttk.Combobox(filter_row, values=STATUS_FILTERS,
                                           state="readonly", width=14)
         self.status_filter.set("All")
         self.status_filter.pack(side="left", padx=(8, 0))
         self.status_filter.bind("<<ComboboxSelected>>", lambda e: self.fill_tasks())
-        self.task_tree = make_tree(lbody, [("title", "Title", 170),
-                                           ("due", "Due date", 95),
-                                           ("status", "Status", 110)], 12)
+        self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel",
+                                   wraplength=320, justify="left")
+        self.task_hint.pack(side="bottom", pady=(8, 0))
+        self.task_tree = make_tree(lbody, [("title", "Title", 160),
+                                           ("due", "Due date", 85),
+                                           ("status", "Status", 100)], 12)
         self.task_tree.bind("<<TreeviewSelect>>", lambda e: self.show_task())
-        self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel")
-        self.task_hint.pack(pady=(8, 0))
 
         right, rbody = make_card(body)
         right.grid(row=0, column=1, sticky="nsew")
-        self.title_label = ttk.Label(rbody, text="No task selected", style="CardTitle.TLabel")
+        self.title_label = ttk.Label(rbody, text="No task selected", style="CardTitle.TLabel",
+                                     wraplength=480, justify="left")
         self.title_label.pack(anchor="w")
         meta = ttk.Frame(rbody, style="Card.TFrame")
         meta.pack(anchor="w", pady=(2, 10))
@@ -639,7 +663,7 @@ class StudentScreen(ttk.Frame):
             set_text(self.desc_text, "Select a task from the list to see its details.")
             set_text(self.work_text, "")
             set_text(self.feedback_text, "")
-            self.submit_btn.config(state="disabled")
+            self.submit_btn.config(text="Submit work", state="disabled")
             return
         row = self.rows[str(task_id)]
         locked = row["status"] == "Reviewed"
@@ -649,8 +673,11 @@ class StudentScreen(ttk.Frame):
         set_text(self.desc_text, row["description"] or "(No description)")
         set_text(self.work_text, row["content"] or "", editable=not locked)
         set_text(self.feedback_text, row["feedback"] or "(No feedback yet)")
-        self.submit_btn.config(state="disabled" if locked else "normal",
-                               text="Resubmit work" if row["content"] else "Submit work")
+        if locked:
+            self.submit_btn.config(text="Work locked (reviewed)", state="disabled")
+        else:
+            self.submit_btn.config(text="Resubmit work" if row["content"] else "Submit work",
+                                   state="normal")
 
     def submit(self):
         task_id = self.selected_task_id()

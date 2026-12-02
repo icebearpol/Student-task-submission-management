@@ -4,8 +4,8 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
+| Member name | AMILUL |
+| GitHub username | ahledef |
 
 ## Your role
 
@@ -29,7 +29,7 @@ You are a **v1.1 feature developer**. You own `reminders.py`, a small, pure modu
 
 ## Tasks (do in order)
 
-- [ ] **N1 — Day counting and due-soon list** (branch `feature/due-soon`)
+- [x] **N1 — Day counting and due-soon list** (branch `feature/due-soon`)
   - `days_left(due_date, today)` returns a whole number: `0` means due today, a negative number means overdue.
   - `due_soon(rows, today, within=7)` returns the `Not Submitted` rows whose `days_left` is between `0` and `within`, sorted by `days_left` and then by title. Add the `days_left` value to each returned row without changing the original dict.
   - Add an `if __name__ == "__main__":` block with a few sample rows and a fixed date, so the function can be shown without the app.
