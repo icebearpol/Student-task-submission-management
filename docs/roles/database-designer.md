@@ -29,7 +29,7 @@ You own the **design** of the data: the tables, demo data for testing and the de
   - Done when: deleting `student_tasks.db`, running `python seed_demo.py`, then `python main.py` shows all four statuses on both dashboards.
   - Commit: `feat: add demo data script`
 
-- [ ] **B2 — Diagrams in SYSTEM-DESIGN.md** (branch `docs/system-design-diagrams`)
+- [x] **B2 — Diagrams in SYSTEM-DESIGN.md** (branch `docs/system-design-diagrams`)
   - Add a Mermaid `erDiagram` showing `users`, `tasks`, `submissions` and their links (`created_by`, `task_id`, `student_id`).
   - Add a Mermaid `flowchart` of the basic workflow: register → login → teacher creates task → student submits → teacher gives feedback → student reads feedback.
   - GitHub renders Mermaid automatically inside ` ```mermaid ` code blocks. Check it on GitHub after pushing.
