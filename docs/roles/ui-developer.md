@@ -51,6 +51,12 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
   - Done when: a teammate who has never used the app can register, create a task, submit and give feedback without help.
   - Commit: `style: polish labels and empty states`
 
+- [x] **U5 — Progress panel** (branch `feature/progress-panel`)
+  - In the teacher's "Tasks" card, under the list, show the selected task's progress with `progress.task_progress()`: a `ttk.Progressbar` plus a line like "6 of 10 students submitted (60%)".
+  - Hide the bar when no task is selected. No new database function.
+  - Done when: the bar and the line match the status cards for the same task, and the window still looks right at 1000 × 700.
+  - Commit: `feat: show task progress for teachers`
+
 ## After each task
 
 Tick the box above, commit, push, and give the PR title and description. Tell QA (in the PR description) what to test manually.
