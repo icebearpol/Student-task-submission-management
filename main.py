@@ -131,6 +131,18 @@ def make_tree(parent, columns, height, expand=True):
     return tree
 
 
+def centre_window(win, parent):
+    """Place a popup window in the middle of the main window."""
+    win.update_idletasks()
+    top = parent.winfo_toplevel()
+    width, height = win.winfo_reqwidth(), win.winfo_reqheight()
+    x = top.winfo_rootx() + (top.winfo_width() - width) // 2
+    y = top.winfo_rooty() + (top.winfo_height() - height) // 2
+    x = max(0, min(x, win.winfo_screenwidth() - width))
+    y = max(0, min(y, win.winfo_screenheight() - height))
+    win.geometry(f"+{x}+{y}")
+
+
 class StatBar(ttk.Frame):
     """A row of small number cards, e.g. 'Late: 2'."""
 
@@ -269,6 +281,8 @@ class RegisterScreen(ttk.Frame):
         ttk.Button(card, text="Back to login", style="Secondary.TButton",
                    command=app.show_login).pack(fill="x", pady=(10, 0))
         self.full_name.focus()
+        for widget in (self.full_name, self.username, self.password, self.confirm):
+            widget.bind("<Return>", lambda e: self.register())
 
     def register(self):
         if self.password.get() != self.confirm.get():
@@ -324,6 +338,8 @@ class TaskDialog(tk.Toplevel):
         self.title_entry.focus()
         self.transient(parent)
         self.grab_set()
+        centre_window(self, parent)
+        self.bind("<Escape>", lambda e: self.destroy())
 
     def save(self):
         ok, msg = self.on_save(self.title_entry.get(),
