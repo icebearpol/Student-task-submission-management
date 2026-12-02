@@ -51,6 +51,22 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
   - Done when: a teammate who has never used the app can register, create a task, submit and give feedback without help.
   - Commit: `style: polish labels and empty states`
 
+- [x] **U5 — Progress panel** (branch `feature/progress-panel`)
+  - In the teacher's "Tasks" card, under the list, show the selected task's progress with `progress.task_progress()`: a `ttk.Progressbar` plus a line like "6 of 10 students submitted (60%)".
+  - Hide the bar when no task is selected. No new database function.
+  - Done when: the bar and the line match the status cards for the same task, and the window still looks right at 1000 × 700.
+  - Commit: `feat: show task progress for teachers`
+
+- [x] **U6 — Export a task report** (branch `feature/export-csv`)
+  - Add an "Export CSV" button to the teacher's Tasks card. Ask for a file name with `tkinter.filedialog`, then call `reports.export_task_report()` and show the returned message.
+  - Done when: exporting writes one row per student, cancelling does nothing, and the button row still fits at 1000 × 700.
+  - Commit: `feat: add csv export button for teachers`
+
+- [x] **U7 — Due-soon reminders for students** (branch `feature/due-soon-panel`)
+  - On `StudentScreen`, list the tasks that are still Not Submitted and due in the next 7 days, using `reminders.due_soon()` on the rows already returned by `db.get_student_tasks`. Each line shows the title and the days left, with a short hint when the list is empty.
+  - Done when: only Not Submitted tasks inside the window appear, sorted by days left, and the window still looks right at 1000 × 700.
+  - Commit: `feat: show due soon tasks to students`
+
 ## After each task
 
 Tick the box above, commit, push, and give the PR title and description. Tell QA (in the PR description) what to test manually.

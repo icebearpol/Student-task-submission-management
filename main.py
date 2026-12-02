@@ -8,9 +8,12 @@ in database.py.
 
 from datetime import date, timedelta
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
 
 import database as db
+import progress
+import reminders
+import reports
 
 # ------------------------------------------------------------------- design
 BG = "#f1f5f9"        # page background
@@ -86,6 +89,9 @@ def apply_theme(root):
     style.map("Treeview.Heading", background=[("active", "#cbd5e1")])
     style.configure("Vertical.TScrollbar", background="#cbd5e1", troughcolor=BG,
                     bordercolor=BG, arrowcolor=MUTED, relief="flat")
+    style.configure("Primary.Horizontal.TProgressbar", background=PRIMARY,
+                    troughcolor="#e2e8f0", bordercolor=CARD, lightcolor=PRIMARY,
+                    darkcolor=PRIMARY)
 
 
 def set_text(widget, text, editable=False):
@@ -390,14 +396,27 @@ class TeacherScreen(ttk.Frame):
         btns = ttk.Frame(lbody, style="Card.TFrame")
         btns.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(btns, text="+ New task", style="Primary.TButton",
-                   command=self.new_task).pack(side="left", padx=(0, 8))
+                   command=self.new_task).grid(row=0, column=0, sticky="w", padx=(0, 8))
         ttk.Button(btns, text="Edit", style="Secondary.TButton",
-                   command=self.edit_task).pack(side="left", padx=(0, 8))
+                   command=self.edit_task).grid(row=0, column=1, sticky="w", padx=(0, 8))
         ttk.Button(btns, text="Delete", style="Danger.TButton",
-                   command=self.delete_task).pack(side="left")
+                   command=self.delete_task).grid(row=0, column=2, sticky="w")
+        ttk.Button(btns, text="Export CSV", style="Secondary.TButton",
+                   command=self.export_csv).grid(row=1, column=0, columnspan=3,
+                                                 sticky="w", pady=(8, 0))
         self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel",
                                    wraplength=300, justify="left")
         self.task_hint.pack(side="bottom", pady=(8, 0))
+        self.progress_row = ttk.Frame(lbody, style="Card.TFrame")
+        self.progress_row.pack(side="bottom", fill="x", pady=(10, 0))
+        self.progress_shown = True
+        self.progress_label = ttk.Label(self.progress_row, text="",
+                                        style="CardMuted.TLabel",
+                                        wraplength=300, justify="left")
+        self.progress_label.pack(anchor="w", pady=(0, 4))
+        self.progress_bar = ttk.Progressbar(self.progress_row, maximum=100,
+                                            style="Primary.Horizontal.TProgressbar")
+        self.progress_bar.pack(fill="x")
         self.task_tree = make_tree(lbody, [("title", "Title", 190), ("due", "Due date", 100)], 12)
         self.task_tree.bind("<<TreeviewSelect>>", lambda e: self.load_submissions())
 
@@ -460,6 +479,7 @@ class TeacherScreen(ttk.Frame):
         if task_id is None:
             self.right_title.config(text="Select a task on the left")
             self.right_desc.config(text="")
+            self.show_progress([], None)
             self.stats.set_counts(counts)
             return
         task = db.get_task(task_id)
@@ -478,8 +498,30 @@ class TeacherScreen(ttk.Frame):
                                  values=(r["full_name"], r["status"], r["submitted_at"] or "-"))
         counts.update(status_counts([r["status"] for r in rows]))
         self.stats.set_counts(counts)
+        self.show_progress(rows, task["due_date"])
         if select_student and self.sub_tree.exists(select_student):
             self.sub_tree.selection_set(select_student)
+
+    def show_progress(self, rows, due_date):
+        """Update the progress line and bar under the task list."""
+        if due_date is None:
+            self.progress_label.config(text="")
+            self.progress_bar.config(value=0)
+            if self.progress_shown:
+                self.progress_row.pack_forget()
+                self.progress_shown = False
+            return
+        if not self.progress_shown:
+            self.progress_row.pack(side="bottom", fill="x", pady=(10, 0))
+            self.progress_shown = True
+        info = progress.task_progress(rows, due_date)
+        if info["total"] == 0:
+            self.progress_label.config(text="No students to count yet.")
+        else:
+            self.progress_label.config(
+                text=f"{info['submitted']} of {info['total']} students submitted "
+                     f"({info['percent_submitted']}%)")
+        self.progress_bar.config(value=info["percent_submitted"])
 
     def show_submission(self):
         sel = self.sub_tree.selection()
@@ -522,6 +564,24 @@ class TeacherScreen(ttk.Frame):
             if not ok:
                 messagebox.showerror("Delete task", msg)
             self.refresh_tasks()
+
+    def export_csv(self):
+        """Ask for a file name and write the selected task's report."""
+        task_id = self.selected_task_id()
+        if task_id is None:
+            messagebox.showwarning("Export CSV", "Please select a task first.")
+            return
+        path = filedialog.asksaveasfilename(
+            parent=self, title="Export task report", defaultextension=".csv",
+            filetypes=[("CSV file", "*.csv")],
+            initialfile=f"task-{task_id}-report.csv")
+        if not path:
+            return
+        ok, msg = reports.export_task_report(task_id, path)
+        if ok:
+            messagebox.showinfo("Export CSV", msg)
+        else:
+            messagebox.showerror("Export CSV", msg)
 
     def save_feedback(self):
         sel = self.sub_tree.selection()
@@ -585,6 +645,11 @@ class StudentScreen(ttk.Frame):
         self.task_hint = ttk.Label(lbody, text="", style="CardMuted.TLabel",
                                    wraplength=320, justify="left")
         self.task_hint.pack(side="bottom", pady=(8, 0))
+        self.soon_label = ttk.Label(lbody, text="", style="CardMuted.TLabel",
+                                    wraplength=320, justify="left")
+        self.soon_label.pack(side="bottom", anchor="w", pady=(0, 4))
+        ttk.Label(lbody, text="Due soon", style="CardField.TLabel").pack(
+            side="bottom", anchor="w", pady=(12, 4))
         self.task_tree = make_tree(lbody, [("title", "Title", 160),
                                            ("due", "Due date", 85),
                                            ("status", "Status", 100)], 12)
@@ -626,6 +691,27 @@ class StudentScreen(ttk.Frame):
         self.all_rows = db.get_student_tasks(self.app.user["id"])
         self.rows = {str(r["task_id"]): r for r in self.all_rows}
         self.fill_tasks(select_id)
+        self.show_due_soon()
+
+    def show_due_soon(self):
+        """List the tasks still to do that are due in the next 7 days."""
+        soon = reminders.due_soon(self.all_rows, date.today().isoformat())
+        if not soon:
+            self.soon_label.config(text="Nothing due in the next 7 days.")
+            return
+        lines = []
+        for row in soon[:3]:
+            left = row["days_left"]
+            if left == 0:
+                when = "due today"
+            elif left == 1:
+                when = "due in 1 day"
+            else:
+                when = f"due in {left} days"
+            lines.append(f"{row['title']} - {when}")
+        if len(soon) > 3:
+            lines.append(f"+{len(soon) - 3} more")
+        self.soon_label.config(text="\n".join(lines))
 
     def fill_tasks(self, select_id=None):
         """Redraw the list with only the tasks that match the status filter."""
