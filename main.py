@@ -37,6 +37,8 @@ STATUS_COLORS = {
 }
 STATUS_TAGS = {"Not Submitted": "notsub", "Submitted": "sub",
                "Late": "late", "Reviewed": "rev"}
+# Choices in the student's status filter. "All" means no filtering.
+STATUS_FILTERS = ["All"] + list(STATUS_COLORS)
 
 
 def apply_theme(root):
@@ -511,6 +513,7 @@ class StudentScreen(ttk.Frame):
     def __init__(self, app):
         super().__init__(app)
         self.app = app
+        self.all_rows = []
         self.rows = {}
         build_header(self, app, "Student")
 
@@ -535,6 +538,14 @@ class StudentScreen(ttk.Frame):
 
         left, lbody = make_card(body, "My Tasks")
         left.grid(row=0, column=0, sticky="nsew", padx=(0, 12))
+        filter_row = ttk.Frame(lbody, style="Card.TFrame")
+        filter_row.pack(fill="x", pady=(0, 8))
+        ttk.Label(filter_row, text="Show", style="CardMuted.TLabel").pack(side="left")
+        self.status_filter = ttk.Combobox(filter_row, values=STATUS_FILTERS,
+                                          state="readonly", width=14)
+        self.status_filter.set("All")
+        self.status_filter.pack(side="left", padx=(8, 0))
+        self.status_filter.bind("<<ComboboxSelected>>", lambda e: self.fill_tasks())
         self.task_tree = make_tree(lbody, [("title", "Title", 170),
                                            ("due", "Due date", 95),
                                            ("status", "Status", 110)], 12)
@@ -574,21 +585,36 @@ class StudentScreen(ttk.Frame):
         return int(sel[0]) if sel else None
 
     def refresh_tasks(self, select_id=None):
+        self.all_rows = db.get_student_tasks(self.app.user["id"])
+        self.rows = {str(r["task_id"]): r for r in self.all_rows}
+        self.fill_tasks(select_id)
+
+    def fill_tasks(self, select_id=None):
+        """Redraw the list with only the tasks that match the status filter."""
         self.task_tree.delete(*self.task_tree.get_children())
-        self.rows = {}
-        rows = db.get_student_tasks(self.app.user["id"])
-        for r in rows:
-            iid = str(r["task_id"])
-            self.rows[iid] = r
-            self.task_tree.insert("", "end", iid=iid, tags=(STATUS_TAGS[r["status"]],),
+        chosen = self.status_filter.get()
+        shown = 0
+        for r in self.all_rows:
+            if chosen != "All" and r["status"] != chosen:
+                continue
+            self.task_tree.insert("", "end", iid=str(r["task_id"]),
+                                  tags=(STATUS_TAGS[r["status"]],),
                                   values=(r["title"], r["due_date"], r["status"]))
-        self.task_hint.config(text="" if rows else
-                              "No tasks yet. Your teacher has not posted any activities.")
-        self.stats.set_counts(status_counts([r["status"] for r in rows]))
+            shown += 1
+        self.task_hint.config(text=self.empty_hint(chosen, shown))
+        self.stats.set_counts(status_counts([r["status"] for r in self.all_rows]))
         if select_id is not None and self.task_tree.exists(str(select_id)):
             self.task_tree.selection_set(str(select_id))
         else:
             self.show_task()
+
+    def empty_hint(self, chosen, shown):
+        """Text shown under the task list when nothing is listed."""
+        if shown:
+            return ""
+        if not self.all_rows:
+            return "No tasks yet. Your teacher has not posted any activities."
+        return f"No tasks marked {chosen}."
 
     def show_task(self):
         task_id = self.selected_task_id()

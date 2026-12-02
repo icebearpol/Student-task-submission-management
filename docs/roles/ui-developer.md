@@ -5,7 +5,7 @@
 | Parameter | Value |
 | --- | --- |
 | Member name | ONG |
-| GitHub username | ItsMeKenji |
+| GitHub username | ItsMeKenji20 |
 
 ## Your role
 
@@ -32,7 +32,7 @@ You own `main.py`, the Tkinter interface. The screens already work. Your job for
   - Done when: "+ New task" opens with next week's date filled in, and saving it works.
   - Commit: `feat: pre-fill due date for new tasks`
 
-- [ ] **U2 — Status filter for students** (branch `feature/student-status-filter`)
+- [x] **U2 — Status filter for students** (branch `feature/student-status-filter`)
   - On `StudentScreen`, add a read-only `ttk.Combobox` above the "My Tasks" list with: All, Not Submitted, Submitted, Late, Reviewed. Default All.
   - Choosing a value shows only tasks with that status (filter the rows already returned by `db.get_student_tasks`; no new database function).
   - The stat cards still count **all** tasks.
