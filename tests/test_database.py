@@ -121,5 +121,18 @@ class TestNotFoundMessages(DatabaseTestCase):
         self.assertEqual(msg, "Task not found.")
 
 
+class TestRoleChecks(DatabaseTestCase):
+    def test_student_cannot_create_task(self):
+        ok, msg = db.create_task("Title", "Desc", "2999-12-31", self.student["id"])
+        self.assertFalse(ok)
+        self.assertEqual(msg, "Only teachers can create tasks.")
+
+    def test_teacher_cannot_submit_work(self):
+        task_id = self.make_task()
+        ok, msg = db.submit_work(task_id, self.teacher["id"], "My work")
+        self.assertFalse(ok)
+        self.assertEqual(msg, "Only students can submit work.")
+
+
 if __name__ == "__main__":
     unittest.main()
