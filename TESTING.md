@@ -45,3 +45,10 @@ Last run: 2026-12-02, Python 3.14 — 18 tests, 18 passed.
 | M9 | Submission Monitoring | Teacher selects a task | Stat cards show counts per status | Stat cards showed counts per status | Pass |
 | M10 | Feedback | Save feedback for a student who did not submit | Warning: student has not submitted yet | Warning: student has not submitted yet | Pass |
 | M11 | Feedback | Student opens a reviewed task | Feedback shown; work box and Submit button locked | Feedback shown; work box and Submit button locked | Pass |
+| M12 | Task Management | Teacher clicks "+ New task" | Due date pre-filled with today + 7 days (`YYYY-MM-DD`) | Due date pre-filled with 2026-12-09 | Pass |
+| M13 | Task Management | Teacher edits an existing task | Saved due date is kept, not replaced | Saved due date 2030-01-02 kept | Pass |
+| M14 | Task View | Student selects each status filter | Only tasks with that status are listed; All shows every task | Each filter showed only matching tasks; All restored all 4 | Pass |
+| M15 | Task View | Student filters the task list | Stat cards still count all tasks | Total stayed 4 and per-status counts unchanged | Pass |
+| M16 | Task Management | Teacher opens the task dialog | Dialog appears centred over the main window | Dialog opened centred over the main window | Pass |
+| M17 | Task Management | Teacher presses Escape in the task dialog | Dialog closes without saving | Dialog closed | Pass |
+| M18 | Registration | User presses Enter on the register screen | Registration is submitted | Register action ran and submitted the form | Pass |
