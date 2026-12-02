@@ -7,7 +7,7 @@ Two kinds of tests:
 
 ## Automated Test Results
 
-Last run: 2026-12-01, Python 3.13 — 13 tests, 13 passed.
+Last run: 2026-12-02, Python 3.14 — 18 tests, 18 passed.
 
 | # | Feature | Test Scenario | Expected Result | Actual Result | Pass / Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -24,6 +24,11 @@ Last run: 2026-12-01, Python 3.13 — 13 tests, 13 passed.
 | A11 | Submission | Submit only spaces | Refused: submission is empty | Refused | Pass |
 | A12 | Feedback | Teacher saves feedback, student tries to resubmit | Status Reviewed; resubmit refused | Reviewed; refused | Pass |
 | A13 | Submission Monitoring | Teacher opens a task nobody submitted | Every student listed as Not Submitted | Listed as Not Submitted | Pass |
+| A14 | Task Management | Update a task id that does not exist | Refused: "Task not found." | Refused: "Task not found." | Pass |
+| A15 | Task Management | Delete a task id that does not exist | Refused: "Task not found." | Refused: "Task not found." | Pass |
+| A16 | Submission | Submit work for a task id that does not exist | Refused: "Task not found." | Refused: "Task not found." | Pass |
+| A17 | Role Checks | Student tries to create a task | Refused: "Only teachers can create tasks." | Refused: "Only teachers can create tasks." | Pass |
+| A18 | Role Checks | Teacher tries to submit work | Refused: "Only students can submit work." | Refused: "Only students can submit work." | Pass |
 
 ## Manual Test Cases
 
