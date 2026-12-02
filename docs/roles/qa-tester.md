@@ -40,7 +40,7 @@ You prove the app works. You keep the automated tests up to date, run the manual
   - Done when: all tests pass on `develop` and the new rows show Pass.
   - Commit: `test: add tests for not-found messages and role checks`
 
-- [ ] **Q3 — Manual cases for the UI changes** (branch `test/ui-features`, after U1–U3 are merged)
+- [x] **Q3 — Manual cases for the UI changes** (branch `test/ui-features`, after U1–U3 are merged)
   - Add and run manual rows for: default due date (U1), student status filter (U2), centred dialog, Escape and Enter keys (U3).
   - Done when: each new row has a result.
   - Commit: `test: add manual cases for UI improvements`
