@@ -6,7 +6,6 @@ The interface uses Tkinter (included with Python). All data operations are
 in database.py.
 """
 
-from datetime import date, timedelta
 import tkinter as tk
 from tkinter import ttk, messagebox
 
@@ -96,11 +95,6 @@ def make_text(parent, height=4):
                    relief="flat", padx=10, pady=8, highlightthickness=1,
                    highlightbackground=BORDER, highlightcolor=PRIMARY,
                    insertbackground=TEXT)
-
-
-def default_due_date():
-    """Return the date 7 days from today as YYYY-MM-DD."""
-    return (date.today() + timedelta(days=7)).isoformat()
 
 
 def make_card(parent, title=None):
@@ -319,8 +313,6 @@ class TaskDialog(tk.Toplevel):
             self.title_entry.insert(0, task["title"])
             self.due_entry.insert(0, task["due_date"])
             self.desc_text.insert("1.0", task["description"])
-        else:
-            self.due_entry.insert(0, default_due_date())
         self.title_entry.focus()
         self.transient(parent)
         self.grab_set()
