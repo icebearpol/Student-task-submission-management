@@ -39,7 +39,7 @@ You own `database.py`: login, tasks, submissions, feedback and status. Your job 
   - Done when: calling these with id `9999` returns `False` and the message; normal calls behave as before.
   - Commit: `feat: return not-found messages for missing tasks`
 
-- [ ] **D3 — Role checks in the data layer** (branch `feature/role-checks`)
+- [x] **D3 — Role checks in the data layer** (branch `feature/role-checks`)
   - Add a small helper `_user_role(conn, user_id)` that returns the user's role or `None`.
   - `create_task`: refuse with `(False, "Only teachers can create tasks.")` if `teacher_id` is not a Teacher.
   - `submit_work`: refuse with `(False, "Only students can submit work.")` if `student_id` is not a Student.
