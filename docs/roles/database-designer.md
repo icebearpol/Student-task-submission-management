@@ -4,8 +4,8 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
+| Member name | SAGRADO |
+| GitHub username | lcm-conrad |
 
 ## Your role
 
