@@ -33,7 +33,7 @@ You own `database.py`: login, tasks, submissions, feedback and status. Your job 
   - Done when: the tests pass with **no** `ResourceWarning` lines in the output, and the app still logs in, creates tasks and submits work.
   - Commit: `fix: close database connections after each operation`
 
-- [ ] **D2 — "Not found" messages** (branch `feature/not-found-messages`)
+- [x] **D2 — "Not found" messages** (branch `feature/not-found-messages`)
   - `update_task` and `delete_task` currently report success even if the task id does not exist. Return `(False, "Task not found.")` when no row was changed (check `cursor.rowcount`).
   - `submit_work` must return `(False, "Task not found.")` if the task id does not exist.
   - Done when: calling these with id `9999` returns `False` and the message; normal calls behave as before.
