@@ -117,6 +117,14 @@ def login(username, password):
             "username": row["username"], "role": row["role"]}
 
 
+def _user_role(conn, user_id):
+    """Return the user's role, or None if the user does not exist."""
+    row = conn.execute(
+        "SELECT role FROM users WHERE id = ?", (user_id,)
+    ).fetchone()
+    return row["role"] if row else None
+
+
 # --------------------------------------------------------------------- tasks
 def _validate_task(title, due_date):
     if not title.strip():
@@ -133,6 +141,8 @@ def create_task(title, description, due_date, teacher_id):
     if error:
         return False, error
     with get_connection() as conn:
+        if _user_role(conn, teacher_id) != "Teacher":
+            return False, "Only teachers can create tasks."
         conn.execute(
             "INSERT INTO tasks (title, description, due_date, created_by, created_at) "
             "VALUES (?, ?, ?, ?, ?)",
@@ -214,6 +224,8 @@ def submit_work(task_id, student_id, content):
     if not content:
         return False, "Your submission is empty. Please type your work first."
     with get_connection() as conn:
+        if _user_role(conn, student_id) != "Student":
+            return False, "Only students can submit work."
         task = conn.execute(
             "SELECT id FROM tasks WHERE id = ?", (task_id,)
         ).fetchone()
