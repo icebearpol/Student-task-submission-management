@@ -4,8 +4,8 @@
 
 | Parameter | Value |
 | --- | --- |
-| Member name | `<YOUR NAME>` |
-| GitHub username | `<YOUR GITHUB USERNAME>` |
+| Member name | AMILUL |
+| GitHub username | ahledef |
 
 ## Your role
 
@@ -30,7 +30,7 @@ You are a **v1.1 feature developer**. You own `reports.py`: it writes the data t
 
 ## Tasks (do in order)
 
-- [ ] **R1 — Task report export** (branch `feature/csv-export`)
+- [x] **R1 — Task report export** (branch `feature/csv-export`)
   - `export_task_report(task_id, path)` uses `db.get_task()` and `db.get_task_submissions()` and writes one row per student: `Student, Username, Status, Submitted at, Feedback`.
   - Students who have not submitted still get a row, with `Not Submitted` and empty work. An unknown task id returns `(False, "Task not found.")`.
   - Done when: exporting a task with three students opens in Excel with every column filled, one row per student, and the Not Submitted student is included.
