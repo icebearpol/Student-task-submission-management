@@ -22,7 +22,7 @@ You keep the project organised and the `develop` branch working. You set up the 
 
 ## Tasks (do in order)
 
-- [ ] **L1 — Repo setup** (no branch; done on GitHub)
+- [x] **L1 — Repo setup** (no branch; done on GitHub)
   - Push the initial commit to `main`, then create `develop` from it.
   - Add every member as a collaborator.
   - Settings → Branches: protect `main` and `develop` (require a pull request and 1 approval; block force pushes).
