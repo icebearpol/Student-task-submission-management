@@ -32,7 +32,7 @@ You prove the app works. You keep the automated tests up to date, run the manual
   - Done when: all 11 manual rows are filled in.
   - Commit: `test: record first manual test run`
 
-- [ ] **Q2 — Tests for the data layer changes** (branch `test/data-layer-checks`, after D2 and D3 are merged)
+- [x] **Q2 — Tests for the data layer changes** (branch `test/data-layer-checks`, after D2 and D3 are merged)
   - Add tests to `tests/test_database.py`:
     - updating, deleting and submitting to task id `9999` returns `False` (D2)
     - a student cannot create a task; a teacher cannot submit work (D3)
